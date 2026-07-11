@@ -1,0 +1,795 @@
+/* ============================================================
+   EVDriveX – Custom React Styles
+   Color Palette:
+   Primary:   #87C332  (Green)
+   Dark Green:#69A316
+   Dark:      #052730
+   Black:     #1B1A1A
+   Grey:      #676767
+   Light BG:  #F5FAEE
+   ============================================================ */
+
+:root {
+  --green:       #87C332;
+  --green-dark:  #69A316;
+  --dark:        #052730;
+  --black:       #1B1A1A;
+  --grey:        #676767;
+  --light-green: #F5FAEE;
+  --off-white:   #f9f9f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--black);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; transition: all .3s ease; }
+ul { list-style: none; padding: 0; margin: 0; }
+img { max-width: 100%; }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-ev {
+  background: var(--green);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid var(--green);
+  cursor: pointer;
+  transition: all .3s ease;
+  display: inline-block;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.btn-ev:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(135,195,50,.35);
+}
+.btn-ev-outline {
+  background: transparent;
+  color: #fff;
+  padding: 11px 28px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid rgba(255,255,255,.7);
+  cursor: pointer;
+  transition: all .3s ease;
+  display: inline-block;
+  text-transform: uppercase;
+}
+.btn-ev-outline:hover {
+  background: #fff;
+  color: var(--green-dark);
+  border-color: #fff;
+}
+.btn-ev-dark {
+  background: var(--dark);
+  color: #fff;
+  padding: 11px 28px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid var(--dark);
+  cursor: pointer;
+  transition: all .3s ease;
+  display: inline-block;
+  text-transform: uppercase;
+}
+.btn-ev-dark:hover { background: var(--green); border-color: var(--green); }
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.ev-topbar {
+  background: rgba(5,39,48,.9);
+  padding: 8px 0;
+  font-size: 13px;
+  color: #ffffffb0;
+}
+.ev-topbar a { color: #ffffffb0; }
+.ev-topbar a:hover { color: var(--green); }
+
+.ev-navbar {
+  background: var(--dark);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0,0,0,.3);
+}
+.ev-navbar .navbar-brand img { height: 44px; }
+.ev-navbar .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 22px 14px !important;
+  transition: color .3s;
+}
+.ev-navbar .nav-link:hover,
+.ev-navbar .nav-link.active { color: var(--green) !important; }
+
+/* react-bootstrap dropdown fix */
+.ev-navbar .dropdown-menu {
+  background: #fff;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.15);
+  padding: 8px 0;
+  min-width: 200px;
+  margin-top: 0 !important;
+}
+.ev-navbar .dropdown-item {
+  color: var(--black);
+  font-size: 14px;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.ev-navbar .dropdown-item:hover {
+  background: var(--light-green);
+  color: var(--green-dark);
+  padding-left: 26px;
+}
+.ev-navbar .dropdown-toggle::after { display: none; }
+
+/* Mobile nav */
+.ev-navbar .navbar-toggler {
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 6px 12px;
+}
+.ev-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ── Section Headers ──────────────────────────────────────── */
+.section-badge {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.2;
+}
+.section-title span { color: var(--green); }
+.section-sub {
+  color: var(--grey);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* ── Hero Section ─────────────────────────────────────────── */
+.ev-hero {
+  min-height: 92vh;
+  background: linear-gradient(135deg, var(--dark) 0%, #0a3d4a 60%, #1a5c30 100%);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.ev-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .12;
+}
+.ev-hero-content { position: relative; z-index: 2; }
+.ev-hero h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+.ev-hero h1 span { color: var(--green); }
+.ev-hero p {
+  color: rgba(255,255,255,.75);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 520px;
+}
+.ev-hero-badge {
+  background: rgba(135,195,50,.15);
+  border: 1px solid rgba(135,195,50,.4);
+  color: var(--green);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+/* ── Stats Strip ──────────────────────────────────────────── */
+.ev-stats {
+  background: #fff;
+  padding: 28px 0;
+  box-shadow: 0 8px 30px rgba(0,0,0,.08);
+  position: relative;
+  z-index: 5;
+  margin-top: -1px;
+}
+.ev-stat-item {
+  text-align: center;
+  padding: 0 20px;
+  border-right: 1px solid #e8e8e8;
+}
+.ev-stat-item:last-child { border-right: none; }
+.ev-stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--green);
+}
+.ev-stat-label {
+  font-size: 12px;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* ── Vehicle Type Category Tabs ───────────────────────────── */
+.ev-type-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.ev-type-tab {
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: 2px solid #e0e0e0;
+  background: #fff;
+  color: var(--grey);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.ev-type-tab:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--light-green);
+}
+.ev-type-tab.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(135,195,50,.4);
+}
+.ev-type-tab .tab-count {
+  background: rgba(255,255,255,.3);
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 11px;
+}
+.ev-type-tab.active .tab-count { background: rgba(255,255,255,.25); }
+
+/* ── Vehicle Card ─────────────────────────────────────────── */
+.ev-vehicle-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: all .35s ease;
+  position: relative;
+  border: 1px solid #f0f0f0;
+  height: 100%;
+}
+.ev-vehicle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 50px rgba(135,195,50,.2);
+  border-color: var(--green);
+}
+.ev-vehicle-card-img {
+  position: relative;
+  overflow: hidden;
+  height: 210px;
+}
+.ev-vehicle-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.ev-vehicle-card:hover .ev-vehicle-card-img img { transform: scale(1.06); }
+.ev-vehicle-type-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--dark);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.ev-avail-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ev-avail-badge.avail { background: #d4edda; color: #155724; }
+.ev-avail-badge.unavail { background: #f8d7da; color: #721c24; }
+
+.ev-vehicle-body { padding: 18px; }
+.ev-vehicle-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.ev-vehicle-brand { font-size: 13px; color: var(--grey); margin-bottom: 12px; }
+.ev-vehicle-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 12px;
+  background: var(--light-green);
+  border-radius: 8px;
+}
+.ev-spec-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.ev-spec-item i { color: var(--green); width: 14px; }
+.ev-spec-item strong { color: var(--black); font-size: 12px; }
+.ev-vehicle-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+.ev-price {
+  display: flex;
+  flex-direction: column;
+}
+.ev-price-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--green);
+}
+.ev-price-unit { font-size: 11px; color: var(--grey); }
+.ev-area-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+/* ── Vehicle Detail Page ──────────────────────────────────── */
+.ev-detail-hero {
+  background: linear-gradient(135deg, var(--dark) 0%, #0a3d4a 100%);
+  padding: 60px 0 40px;
+  color: #fff;
+}
+.ev-detail-img {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+.ev-detail-img img { width: 100%; height: 350px; object-fit: cover; }
+
+.ev-spec-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  border: 1px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+.ev-spec-card h6 {
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--light-green);
+}
+.ev-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f8f8f8;
+  font-size: 14px;
+}
+.ev-spec-row:last-child { border-bottom: none; }
+.ev-spec-row span:first-child { color: var(--grey); }
+.ev-spec-row span:last-child { font-weight: 600; color: var(--black); }
+
+/* Booking Form */
+.ev-booking-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.1);
+  border: 2px solid var(--light-green);
+  position: sticky;
+  top: 80px;
+}
+.ev-booking-card h5 {
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--light-green);
+}
+.ev-form-group { margin-bottom: 16px; }
+.ev-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+.ev-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: border-color .3s;
+  background: #fafafa;
+}
+.ev-input:focus {
+  border-color: var(--green);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(135,195,50,.12);
+}
+.ev-select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  background: #fafafa;
+  appearance: none;
+  cursor: pointer;
+}
+.ev-select:focus { border-color: var(--green); background: #fff; }
+
+.ev-price-summary {
+  background: var(--light-green);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.ev-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--grey);
+}
+.ev-price-row.total {
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 16px;
+  border-top: 1px solid #c8e6a0;
+  margin-top: 8px;
+  padding-top: 8px;
+  margin-bottom: 0;
+}
+.ev-price-row.total span:last-child { color: var(--green); font-size: 20px; }
+
+/* ── Auth Pages ───────────────────────────────────────────── */
+.ev-auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--dark) 0%, #0a3d4a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+.ev-auth-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+}
+.ev-auth-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 30px 80px rgba(0,0,0,.25);
+}
+.ev-auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  justify-content: center;
+}
+.ev-auth-logo img { height: 40px; }
+.ev-auth-card h2 { font-size: 26px; font-weight: 700; color: var(--dark); }
+.ev-auth-card p { color: var(--grey); font-size: 14px; }
+
+/* ── My Bookings ──────────────────────────────────────────── */
+.ev-booking-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.07);
+  border: 1px solid #f0f0f0;
+  transition: box-shadow .3s;
+  margin-bottom: 16px;
+}
+.ev-booking-item:hover { box-shadow: 0 8px 30px rgba(135,195,50,.15); }
+.ev-booking-img {
+  width: 100px;
+  height: 80px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Status badges */
+.badge-active   { background:#fff3cd; color:#856404; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+.badge-completed{ background:#d4edda; color:#155724; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+.badge-cancelled{ background:#f8d7da; color:#721c24; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+.badge-paid     { background:#d4edda; color:#155724; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+.badge-pending  { background:#fff3cd; color:#856404; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+
+/* ── Profile Page ─────────────────────────────────────────── */
+.ev-profile-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 25px rgba(0,0,0,.08);
+}
+.ev-profile-header {
+  background: linear-gradient(135deg, var(--dark) 0%, #0a3d4a 100%);
+  padding: 40px 30px 30px;
+  text-align: center;
+  position: relative;
+}
+.ev-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid var(--green);
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+.ev-avatar-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid var(--green);
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 auto 12px;
+}
+
+/* ── Feature Cards ────────────────────────────────────────── */
+.ev-feature-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  transition: all .3s;
+  border: 1px solid #f0f0f0;
+  height: 100%;
+}
+.ev-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(135,195,50,.18);
+  border-color: var(--green);
+}
+.ev-feature-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--light-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 24px;
+  color: var(--green);
+  transition: all .3s;
+}
+.ev-feature-card:hover .ev-feature-icon {
+  background: var(--green);
+  color: #fff;
+}
+
+/* ── Testimonial Card ─────────────────────────────────────── */
+.ev-testimonial-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  border: 1px solid #f0f0f0;
+  transition: all .3s;
+  height: 100%;
+}
+.ev-testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(135,195,50,.15);
+}
+.ev-stars { color: #ffc107; margin-bottom: 12px; font-size: 15px; }
+.ev-testimonial-text { color: var(--grey); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+.ev-testimonial-user { display: flex; align-items: center; gap: 12px; }
+.ev-testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.ev-testimonial-name { font-weight: 700; font-size: 14px; color: var(--black); }
+.ev-testimonial-vehicle { font-size: 12px; color: var(--green); }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.ev-footer {
+  background: linear-gradient(180deg, var(--dark) 0%, #1B1A1A 100%);
+  color: rgba(255,255,255,.7);
+  padding: 60px 0 0;
+}
+.ev-footer-logo img { height: 44px; margin-bottom: 16px; }
+.ev-footer h6 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+.ev-footer ul li { margin-bottom: 10px; }
+.ev-footer ul li a { color: rgba(255,255,255,.65); font-size: 14px; transition: color .3s; }
+.ev-footer ul li a:hover { color: var(--green); padding-left: 4px; }
+.ev-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 18px 0;
+  margin-top: 40px;
+  font-size: 13px;
+}
+.ev-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,.65);
+  margin-right: 8px;
+  font-size: 14px;
+  transition: all .3s;
+}
+.ev-social a:hover { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ── Page Banner ──────────────────────────────────────────── */
+.ev-page-banner {
+  background: linear-gradient(135deg, var(--dark) 0%, #0a3d4a 100%);
+  padding: 60px 0;
+  position: relative;
+  overflow: hidden;
+}
+.ev-page-banner::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(135,195,50,.08);
+}
+.ev-page-banner h1 { color: #fff; font-size: 36px; font-weight: 700; }
+.ev-breadcrumb a { color: var(--green); text-decoration: none; }
+.ev-breadcrumb { color: rgba(255,255,255,.6); font-size: 14px; margin-top: 8px; }
+
+/* ── Loader ───────────────────────────────────────────────── */
+.ev-loader {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--dark);
+}
+.ev-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(135,195,50,.3);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Section Spacing ──────────────────────────────────────── */
+.ev-section { padding: 80px 0; }
+.ev-section-sm { padding: 50px 0; }
+.ev-bg-light { background: var(--light-green); }
+.ev-bg-dark { background: var(--dark); }
+
+/* ── Scroll to Top ────────────────────────────────────────── */
+.ev-scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 46px;
+  height: 46px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 15px rgba(135,195,50,.4);
+  border: none;
+  transition: all .3s;
+}
+.ev-scroll-top:hover { background: var(--green-dark); transform: translateY(-3px); }
+
+/* ── Feedback Modal ───────────────────────────────────────── */
+.ev-star-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: none; cursor: pointer; font-weight: 700;
+  font-size: 16px; transition: all .2s;
+}
+.ev-star-btn.active { background: var(--green); color: #fff; }
+.ev-star-btn.inactive { background: #f0f0f0; color: var(--grey); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ev-hero h1 { font-size: 32px; }
+  .ev-section { padding: 50px 0; }
+  .ev-auth-card { padding: 30px 24px; }
+  .ev-vehicle-specs { grid-template-columns: 1fr 1fr; }
+  .ev-booking-card { position: static; }
+}
+@media (max-width: 576px) {
+  .section-title { font-size: 26px; }
+  .ev-type-tabs { gap: 6px; }
+  .ev-type-tab { padding: 8px 16px; font-size: 12px; }
+}
